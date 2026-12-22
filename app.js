@@ -3,7 +3,7 @@ const savedPhotos=JSON.parse(localStorage.getItem('shreeNathRoomPhotos')||'{}');
 const rooms=[
   {name:'Single Bed Room',type:'Single Bed Room',price:1000,meta:'1 Guest · 1 Single Bed',image:'',photo:savedPhotos.single||'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=85',available:8},
   {name:'Double Bed Room',type:'Double Bed Room',price:1500,meta:'2 Guests · 1 Double Bed',image:' family',photo:savedPhotos.double||'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=900&q=85',available:6},
-  {name:'Four Bed Room',type:'Four Bed Room',price:2200,meta:'4 Guests · 4 Beds',image:' premium',photo:savedPhotos.four||'assets/four-room.jpg',available:4}
+  {name:'Four Bed Room',type:'Four Bed Room',price:2200,meta:'4 Guests · 4 Beds',image:' premium',photo:'assets/four-room.jpg?v=20261222',available:4}
 ];
 
 const roomGrid=document.querySelector('#roomGrid');
