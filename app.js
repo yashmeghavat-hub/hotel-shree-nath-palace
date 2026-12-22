@@ -46,13 +46,13 @@ const getBookings=()=>JSON.parse(localStorage.getItem('shreeNathBookings')||'[]'
 const saveBookings=bookings=>localStorage.setItem('shreeNathBookings',JSON.stringify(bookings));
 
 const supabaseConfig=window.SUPABASE_CONFIG||{};
-const supabase=supabaseConfig.url&&supabaseConfig.anonKey&&window.supabase
+const hotelSupabase=supabaseConfig.url&&supabaseConfig.anonKey&&window.supabase
   ?window.supabase.createClient(supabaseConfig.url,supabaseConfig.anonKey)
   :null;
 
 async function saveBookingToSupabase(booking){
-  if(!supabase)return false;
-  const {error}=await supabase.from('bookings').insert({
+  if(!hotelSupabase)return false;
+  const {error}=await hotelSupabase.from('bookings').insert({
     external_id:`SN${String(booking.id).slice(-6)}`,
     guest_name:booking.name,
     phone:booking.phone,
@@ -93,9 +93,9 @@ if(document.querySelector('#staffLoginForm')){
   document.querySelector('#staffLoginForm').addEventListener('submit',async e=>{
     e.preventDefault();
     const message=document.querySelector('#staffLoginMessage');
-    if(!supabase){message.textContent='Supabase configuration baaki hai.';return}
+    if(!hotelSupabase){message.textContent='Supabase configuration baaki hai.';return}
     const data=Object.fromEntries(new FormData(e.currentTarget));
-    const {error}=await supabase.auth.signInWithPassword({email:data.email,password:data.password});
+    const {error}=await hotelSupabase.auth.signInWithPassword({email:data.email,password:data.password});
     if(error){message.textContent='Invalid staff email or password.';return}
     message.textContent='Login successful.';
     document.querySelector('#staffLoginForm').style.display='none';
@@ -105,16 +105,16 @@ if(document.querySelector('#staffLoginForm')){
 
 async function renderStaff(){
   let bookings=getBookings();
-  if(supabase){
-    const {data:{session}}=await supabase.auth.getSession();
+  if(hotelSupabase){
+    const {data:{session}}=await hotelSupabase.auth.getSession();
     if(session){
-      const {data}=await supabase.from('bookings').select('*').order('created_at',{ascending:false});
+      const {data}=await hotelSupabase.from('bookings').select('*').order('created_at',{ascending:false});
       if(data)bookings=data.map(b=>({id:b.external_id,name:b.guest_name,phone:b.phone,checkin:b.checkin,checkout:b.checkout,roomType:b.room_type,guests:b.guests,request:b.special_request,status:b.status,supabaseId:b.id}));
     }
   }
   document.querySelector('#staffTable').innerHTML=bookings.length?bookings.map(b=>`<tr><td><strong>${b.name}</strong><br>${b.phone}</td><td>${b.checkin}<br>to ${b.checkout}</td><td>${b.roomType}</td><td>${b.guests}</td><td><span class="status ${String(b.status).toLowerCase()}">${b.status}</span></td><td><select class="status-select" data-id="${b.supabaseId||b.id}"><option ${b.status==='Pending'?'selected':''}>Pending</option><option ${b.status==='Confirmed'?'selected':''}>Confirmed</option><option ${b.status==='Cancelled'?'selected':''}>Cancelled</option></select></td></tr>`).join(''):`<tr><td colspan="6">Abhi koi booking request nahi hai.</td></tr>`;
   document.querySelectorAll('.status-select').forEach(select=>select.addEventListener('change',async()=>{
-    if(supabase&&String(select.dataset.id).length&&/^\d+$/.test(select.dataset.id)){await supabase.from('bookings').update({status:select.value}).eq('id',Number(select.dataset.id));}
+    if(hotelSupabase&&String(select.dataset.id).length&&/^\d+$/.test(select.dataset.id)){await hotelSupabase.from('bookings').update({status:select.value}).eq('id',Number(select.dataset.id));}
     const list=getBookings();const item=list.find(x=>String(x.id).endsWith(String(select.dataset.id).slice(-6)));if(item){item.status=select.value;saveBookings(list)}
     renderStaff();
   }));
