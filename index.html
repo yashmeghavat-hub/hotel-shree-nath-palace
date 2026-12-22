@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1f3a2c" />
+  <title>Hotel Shree Nath Palace | Comfort & Hospitality</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="room-photos.css" />
+</head>
+<body>
+  <header class="nav-wrap">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Hotel Shree Nath Palace home">
+        <span class="brand-mark">SN</span>
+        <span><strong>Hotel Shree Nath</strong><small>PALACE</small></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-label="Open menu">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#rooms">Rooms</a>
+        <a href="#amenities">Amenities</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+        <button class="btn btn-dark" data-scroll-booking>Book Now</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-overlay"></div>
+      <div class="hero-content container">
+        <p class="eyebrow">WELCOME TO SHREE NATH PALACE</p>
+        <h1>A peaceful stay,<br><em>beautifully remembered.</em></h1>
+        <p class="hero-subtitle">Warm hospitality, comfortable rooms and easy bookings for every guest.</p>
+      </div>
+
+      <form class="booking-search container" id="searchForm">
+        <label><span>Check-in</span><input id="checkin" type="date" required></label>
+        <label><span>Check-out</span><input id="checkout" type="date" required></label>
+        <label><span>Guests</span>
+          <select id="guests"><option>1 Guest</option><option>2 Guests</option><option>3 Guests</option><option>4 Guests</option><option>5+ Guests</option></select>
+        </label>
+        <button class="btn btn-gold" type="submit">Check Availability</button>
+      </form>
+    </section>
+
+    <section class="section container" id="rooms">
+      <div class="section-heading">
+        <div><p class="eyebrow green">OUR ACCOMMODATIONS</p><h2>Rooms for a comfortable stay</h2></div>
+        <p>Choose a room that suits your trip. 18 rooms are available in Single, Double and Four Bed categories.</p>
+      </div>
+      <div class="room-grid" id="roomGrid"></div>
+    </section>
+
+    <section class="amenities-section" id="amenities">
+      <div class="container">
+        <p class="eyebrow gold">EVERYTHING YOU NEED</p>
+        <h2>Comfort at every step</h2>
+        <div class="amenity-grid">
+          <article><span>♨</span><h3>Hot & Cold Water</h3><p>Comfortable facilities around the clock.</p></article>
+          <article><span>📶</span><h3>Free Wi-Fi</h3><p>Stay connected throughout your visit.</p></article>
+          <article><span>🛎️</span><h3>Guest Assistance</h3><p>Friendly support whenever you need it.</p></article>
+          <article><span>🚗</span><h3>Parking</h3><p>Convenient parking for hotel guests.</p></article>
+          <article><span>🛗</span><h3>Lift Available</h3><p>Easy access to rooms on every floor.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container booking-section" id="gallery">
+      <div class="booking-copy">
+        <p class="eyebrow green">RESERVE YOUR ROOM</p>
+        <h2>Planning a stay?</h2>
+        <p>Send us your room requirement. Our team will confirm availability and contact you directly.</p>
+        <ul>
+          <li>Instant booking request</li>
+          <li>Direct staff confirmation</li>
+          <li>Room assignment at reception</li>
+        </ul>
+      </div>
+      <form class="booking-form" id="bookingForm">
+        <h3>Guest Details</h3>
+        <div class="form-grid">
+          <label>Full Name<input name="name" required placeholder="Guest name"></label>
+          <label>Phone Number<input name="phone" required inputmode="tel" placeholder="10-digit number"></label>
+          <label>Check-in<input name="checkin" type="date" required></label>
+          <label>Check-out<input name="checkout" type="date" required></label>
+          <label>Room Type<select name="roomType" id="roomType"><option>Single Bed Room</option><option>Double Bed Room</option><option>Four Bed Room</option></select></label>
+          <label>Guests<select name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></label>
+          <label class="full">Special Request<textarea name="request" rows="3" placeholder="Food, pickup or other requirement"></textarea></label>
+        </div>
+        <button class="btn btn-gold full-width" type="submit">Send Booking Request</button>
+      </form>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container footer-grid">
+      <div><div class="brand footer-brand"><span class="brand-mark">SN</span><span><strong>Hotel Shree Nath</strong><small>PALACE</small></span></div><p>Comfortable stays and genuine hospitality.</p></div>
+      <div><h3>Contact</h3><p><a href="tel:+919617180081">+91 96171 80081</a></p><p>booking@hotelshreenathpalace.com</p></div>
+      <div><h3>Reception</h3><p>Open 24 hours</p><button class="text-btn" id="staffBtn">Staff Dashboard</button> <button class="text-btn" id="photoBtn">Add Room Photos</button></div>
+    </div>
+  </footer>
+
+  <dialog id="bookingDialog">
+    <button class="dialog-close" id="dialogClose" aria-label="Close">×</button>
+    <div id="dialogContent"></div>
+  </dialog>
+
+  <dialog id="staffDialog">
+    <button class="dialog-close" id="staffClose" aria-label="Close">×</button>
+    <div class="staff-header"><div><p class="eyebrow green">RECEPTION PANEL</p><h2>Booking Requests</h2></div><button class="btn btn-dark" id="exportBtn">Export CSV</button></div>
+    <form class="booking-form" id="staffLoginForm" style="margin-bottom:20px">
+      <div class="form-grid">
+        <label>Staff Email<input type="email" name="email" required value="shreenathhotelpalace@gmail.com"></label>
+        <label>Password<input type="password" name="password" required></label>
+      </div>
+      <button class="btn btn-gold full-width" type="submit">Login to Dashboard</button>
+      <p id="staffLoginMessage" style="margin-bottom:0"></p>
+    </form>
+    <div class="staff-table-wrap"><table><thead><tr><th>Guest</th><th>Stay</th><th>Room</th><th>Guests</th><th>Status</th><th>Action</th></tr></thead><tbody id="staffTable"></tbody></table></div>
+  </dialog>
+
+  <dialog id="photoDialog">
+    <button class="dialog-close" id="photoClose" aria-label="Close">×</button>
+    <p class="eyebrow green">ROOM GALLERY</p>
+    <h2>Add room photos</h2>
+    <form class="booking-form" id="photoForm">
+      <div class="form-grid">
+        <label>Single Bed Room<input type="file" accept="image/*" name="single" required></label>
+        <label>Double Bed Room<input type="file" accept="image/*" name="double" required></label>
+        <label>Four Bed Room<input type="file" accept="image/*" name="four" required></label>
+      </div>
+      <button class="btn btn-gold full-width" type="submit">Save & Show Photos</button>
+    </form>
+    <p id="photoMessage"></p>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
