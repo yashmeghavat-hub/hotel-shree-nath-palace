@@ -130,31 +130,3 @@ document.querySelector('#exportBtn').addEventListener('click',()=>{
   const link=document.createElement('a');
   link.href=url;link.download='shree-nath-bookings.csv';link.click();URL.revokeObjectURL(url);
 });
-
-const photoDialog=document.querySelector('#photoDialog');
-document.querySelector('#photoBtn').addEventListener('click',()=>photoDialog.showModal());
-document.querySelector('#photoClose').addEventListener('click',()=>photoDialog.close());
-
-function readImage(file){
-  return new Promise((resolve,reject)=>{
-    if(file.size>3*1024*1024){reject(new Error('Photo 3MB se kam honi chahiye.'));return}
-    const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file);
-  });
-}
-
-document.querySelector('#photoForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const message=document.querySelector('#photoMessage');
-  try{
-    const data=new FormData(e.currentTarget);
-    const photos={
-      single:await readImage(data.get('single')),
-      double:await readImage(data.get('double')),
-      four:await readImage(data.get('four'))
-    };
-    localStorage.setItem('shreeNathRoomPhotos',JSON.stringify(photos));
-    message.textContent='Photos saved. Refreshing room gallery...';
-    photoDialog.close();
-    location.reload();
-  }catch(error){message.textContent=error.message||'Photo add nahi ho saki.'}
-});

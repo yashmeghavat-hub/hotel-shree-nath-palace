@@ -98,7 +98,7 @@
     <div class="container footer-grid">
       <div><div class="brand footer-brand"><span class="brand-mark">SN</span><span><strong>Hotel Shree Nath</strong><small>PALACE</small></span></div><p>Comfortable stays and genuine hospitality.</p></div>
       <div><h3>Contact</h3><p><a href="tel:+919617180081">+91 96171 80081</a></p><p>booking@hotelshreenathpalace.com</p></div>
-      <div><h3>Reception</h3><p>Open 24 hours</p><button class="text-btn" id="staffBtn">Staff Dashboard</button> <button class="text-btn" id="photoBtn">Add Room Photos</button></div>
+      <div><h3>Reception</h3><p>Open 24 hours</p><button class="text-btn" id="staffBtn">Staff Dashboard</button></div>
     </div>
   </footer>
 
@@ -119,21 +119,6 @@
       <p id="staffLoginMessage" style="margin-bottom:0"></p>
     </form>
     <div class="staff-table-wrap"><table><thead><tr><th>Guest</th><th>Stay</th><th>Room</th><th>Guests</th><th>Status</th><th>Action</th></tr></thead><tbody id="staffTable"></tbody></table></div>
-  </dialog>
-
-  <dialog id="photoDialog">
-    <button class="dialog-close" id="photoClose" aria-label="Close">×</button>
-    <p class="eyebrow green">ROOM GALLERY</p>
-    <h2>Add room photos</h2>
-    <form class="booking-form" id="photoForm">
-      <div class="form-grid">
-        <label>Single Bed Room<input type="file" accept="image/*" name="single" required></label>
-        <label>Double Bed Room<input type="file" accept="image/*" name="double" required></label>
-        <label>Four Bed Room<input type="file" accept="image/*" name="four" required></label>
-      </div>
-      <button class="btn btn-gold full-width" type="submit">Save & Show Photos</button>
-    </form>
-    <p id="photoMessage"></p>
   </dialog>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
